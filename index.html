@@ -200,10 +200,13 @@ body.logged-out .app-shell { display: none; }
 .login-fingerprint-disc {
   width: 46px; height: 46px; border-radius: 50%; background: #edf1f6;
   box-shadow: 4px 4px 9px #b9c7da, -4px -4px 9px #ffffff;
-  display: flex; align-items: center; justify-content: center; color: #4f6a88; z-index: 1;
+  display: flex; align-items: center; justify-content: center; color: #4f6a88; z-index: 1; transition: color 0.25s ease, background 0.25s ease, box-shadow 0.28s ease;
+  
+
+
 }
 
-.login-system-label { text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: #344d69; margin-bottom: 4px; }
+.login-fingerprint { transition: transform 0.25s ease, box-shadow 0.28s ease; } .login-fingerprint::before { transition: border-color 0.25s ease, filter 0.25s ease; } .login-fingerprint-disc svg { transition: filter 0.28s ease, transform 0.25s ease; } .login-fingerprint:hover { transform: scale(1.05); box-shadow: inset 3px 3px 7px #b9c7da, inset -3px -3px 7px #ffffff, 0 0 22px rgba(214, 161, 78, 0.50); } .login-fingerprint:hover::before { border-top-color: #e2aa43; border-left-color: #f4c86b; animation-duration: 2s; filter: drop-shadow(0 0 6px rgba(226, 170, 67, 0.9)); } .login-fingerprint:hover .login-fingerprint-disc { background: radial-gradient(circle at 50% 45%, #fffdf6 0%, #faefd6 70%, #ebd7ac 100%); color: #c78312; box-shadow: 0 0 18px rgba(226, 170, 67, 0.8), inset 0 0 10px rgba(255, 224, 150, 0.85); } .login-fingerprint:hover .login-fingerprint-disc svg { transform: scale(1.06); filter: drop-shadow(0 0 7px rgba(226, 170, 67, 0.95)); } .login-system-label { text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: #344d69; margin-bottom: 4px; }
 .login-heading { text-align: center; margin: 0; font-size: 28px; font-weight: 800; color: #181e2d; line-height: 1.15; }
 .login-subtitle { text-align: center; margin: 6px 0 10px; font-size: 13.5px; color: #525760; }
 .login-version { text-align: center; font-size: 11.5px; color: #525760; margin-bottom: 16px; }
@@ -267,7 +270,7 @@ body.logged-out .app-shell { display: none; }
 [data-theme="dark"] .visual-dark-thumb { transform: translateX(20px); background: #1e2a42; box-shadow: 2px 3px 5px #070b14, -2px -2px 5px #293957; color: #d6a14e; }
 [data-theme="dark"] .login-access-card { background: #141c2d; border-color: #25324a; box-shadow: 12px 14px 32px rgba(0, 0, 0, 0.55), -6px -6px 18px rgba(42, 58, 86, 0.22); }
 [data-theme="dark"] .login-fingerprint { background: #141c2d; box-shadow: inset 4px 4px 9px #090e19, inset -4px -4px 9px #1e2b44; }
-[data-theme="dark"] .login-fingerprint-disc { background: #1a2438; box-shadow: 4px 4px 9px #090e19, -3px -3px 8px #243350; color: #89acc9; }
+[data-theme="dark"] .login-fingerprint-disc { background: #1a2438; box-shadow: 4px 4px 9px #090e19, -3px -3px 8px #243350; color: #89acc9; } [data-theme="dark"] .login-fingerprint:hover { box-shadow: inset 3px 3px 7px #090e19, inset -3px -3px 7px #1e2b44, 0 0 26px rgba(244, 200, 107, 0.55); } [data-theme="dark"] .login-fingerprint:hover .login-fingerprint-disc { background: radial-gradient(circle at 50% 45%, #3a2d14 0%, #1f2a40 85%); color: #f6c96b; box-shadow: 0 0 20px rgba(246, 201, 107, 0.78), inset 0 0 12px rgba(246, 201, 107, 0.35); }
 [data-theme="dark"] .login-heading, [data-theme="dark"] .install-app-title { color: #f1f5f9; }
 [data-theme="dark"] .login-system-label, [data-theme="dark"] .login-edition, [data-theme="dark"] .show-password-btn, [data-theme="dark"] .refresh-app-btn { color: #89acc9; }
 [data-theme="dark"] .login-subtitle, [data-theme="dark"] .login-version, [data-theme="dark"] .login-field label, [data-theme="dark"] .install-app-desc, [data-theme="dark"] .login-credit { color: #8496b0; }
@@ -493,9 +496,9 @@ body.logged-out .app-shell { display: none; }
   overflow: hidden; cursor: pointer;
 }
 .gantt-bar-actual {
-  height: 100%; background: linear-gradient(90deg, #2B4563, #4F6A88);
+  height: 100%; min-width: 28px; background: linear-gradient(90deg, #2B4563, #4F6A88);
   display: flex; align-items: center; justify-content: flex-end; padding-right: 5px;
-  color: #FFFFFF; font-size: 10px; font-weight: 700;
+  color: #FFFFFF; font-size: 10px; font-weight: 700; white-space: nowrap;
 }
 .gantt-bar-actual.crit { background: linear-gradient(90deg, #8E2424, #B83A3A); }
 .gantt-bar-actual.done { background: linear-gradient(90deg, #1B5E46, #288062); }
@@ -646,7 +649,7 @@ body.logged-out .app-shell { display: none; }
         <div class="login-system-label">ACESSO AO SISTEMA</div>
         <h1 class="login-heading">Bem-vindo</h1>
         <p class="login-subtitle">Entre com seu e-mail e senha.</p>
-        <div class="login-version">Versão 2.0.0 <span class="login-edition">APLICATIVO - GESTÃO CONDOMINIAL</span></div>
+        <div class="login-version">Versão 2.0.1 <span class="login-edition">APLICATIVO - GESTÃO CONDOMINIAL</span></div>
 
         <form id="login-form" novalidate>
           <div class="login-field">
@@ -1227,8 +1230,8 @@ window.SIMCON.Charts = (function () {
           <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="var(--border-color)" stroke-width="11" stroke-linecap="round"/>
           <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round"
             stroke-dasharray="${fillLen.toFixed(1)} ${halfCirc.toFixed(1)}"/>
-          <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--text-primary)" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--text-primary)"/>
+          <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="var(--bg-surface)" stroke="${color}" stroke-width="3"/>
+          
           <text x="${cx}" y="${cy - 18}" text-anchor="middle" font-size="25" font-weight="800" fill="var(--text-primary)" class="num">${s}</text>
           <text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)">ÍNDICE ISE / 100</text>
           <text x="${cx - r}" y="${cy + 14}" text-anchor="middle" font-size="9" fill="var(--text-muted)">0</text>
@@ -2242,7 +2245,7 @@ window.SIMCON.Charts = (function () {
         p.manager = p.quotes[idx].vendor;
         p.financialPct = Math.min(100, Math.round((p.budgetRealized / (p.budgetApproved || 1)) * 100));
         persist();
-        openProjectModal(p.id);
+        render(); openProjectModal(p.id);
         toast(`Proposta de ${p.quotes[idx].vendor} adjudicada (${fmtBRL(p.budgetApproved)})!`, 'success');
       });
     });
